@@ -1,0 +1,30 @@
+{
+  "name": "Digital Product Delivery",
+  "nodes": [
+    {
+      "name": "Stripe Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": { "path": "stripe-digital-delivery", "responseMode": "responseNode" }
+    },
+    {
+      "name": "Verify Payment",
+      "type": "n8n-nodes-base.set",
+      "parameters": { "values": { "string": [{ "name": "email", "value": "={{$json.data.object.receipt_email}}" }, { "name": "product", "value": "={{$json.data.object.lines.data[0].description}}" }] } }
+    },
+    {
+      "name": "Send Download Email",
+      "type": "n8n-nodes-base.emailSend",
+      "parameters": {
+        "fromEmail": "delivery@yoursite.com",
+        "toEmail": "={{$json.email}}",
+        "subject": "Your Digital Product is Ready!",
+        "text": "=Thanks for your purchase! Download here:\n{{$json.download_url}}\n\nQuestions? Reply to this email."
+      }
+    },
+    {
+      "name": "Log to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "parameters": { "operation": "append", "sheetId": "YOUR_SHEET_ID", "range": "A:D", "columns": { "mappingMode": "defineBelow", "value": [{"name": "email", "value": "={{$json.email}}"}] } }
+    }
+  ]
+}

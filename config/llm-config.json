@@ -1,0 +1,20 @@
+{
+  "default_provider": "openai",
+  "providers": {
+    "openai": { "base_url": "https://api.openai.com/v1", "models": ["gpt-4o", "gpt-4o-mini"] },
+    "anthropic": { "base_url": "https://api.anthropic.com/v1", "models": ["claude-sonnet-4-5", "claude-haiku-3-5"] },
+    "deepseek": { "base_url": "https://api.deepseek.com/v1", "models": ["deepseek-chat", "deepseek-reasoner"] }
+  },
+  "routing": {
+    "blog_writing": { "provider": "openai", "model": "gpt-4o", "temperature": 0.7 },
+    "youtube_script": { "provider": "anthropic", "model": "claude-sonnet-4-5", "temperature": 0.5 },
+    "seo_keywords": { "provider": "openai", "model": "gpt-4o-mini", "temperature": 0.3 },
+    "ebook_writing": { "provider": "anthropic", "model": "claude-sonnet-4-5", "temperature": 0.6 },
+    "thumbnail_ideas": { "provider": "deepseek", "model": "deepseek-chat", "temperature": 0.8 }
+  },
+  "monetization": {
+    "blog_affiliate_markup": 3.0,
+    "digital_product_margin": 0.7,
+    "min_viable_rpm": 8.0
+  }
+}
